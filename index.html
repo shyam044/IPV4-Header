@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPv4 Header</title>
+
+  <!-- Bootstrap CDN -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f4f7fa;
+      color: #333;
+    }
+
+    .main-heading {
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-bottom: 40px;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .main-heading h1 {
+      font-weight: 700;
+      font-size: 48px;
+    }
+
+    .card-prob {
+      background-color: white;
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      margin: 0 auto;
+      max-width: 900px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 600;
+      color: #0072ff;
+      margin-top: 30px;
+    }
+
+    .icon {
+      color: #00c6ff;
+      margin-right: 10px;
+    }
+
+    .formula,
+    .note-box {
+      background: #f0f8ff;
+      border-left: 5px solid #00c6ff;
+      padding: 15px 20px;
+      font-size: 18px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+
+    .note-box {
+      background: #fff5e6;
+      border-left: 5px solid #ff9500;
+    }
+
+    .footer {
+      text-align: center;
+      margin: 60px 0 20px;
+      color: #aaa;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      max-width: 900px;
+      margin: 40px auto 20px;
+      padding: 0 20px;
+      align-items: center;
+    }
+
+    .btn-sm-custom {
+      width: 120px;
+      font-weight: 600;
+      border-radius: 30px;
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="main-heading">
+    <h1><i class="fas fa-network-wired icon"></i> IPv4 Header</h1>
+  </div>
+
+  <div class="card card-prob">
+
+    <h3 class="section-title"><i class="fas fa-info-circle icon"></i>IPv4 Header Fields</h3>
+    <img src="Screenshot 2025-10-09 173555.png"/>
+
+    <div class="formula">
+      <h5><strong>Header Length</strong></h5>
+      <ul>
+        <li>Header Length = HLEN words</li>
+        <li>Header Length = HLEN × 4 bytes</li>
+        <li>Valid range: 5 ≤ HLEN ≤ 15</li>
+      </ul>
+    </div>
+
+    <div class="formula">
+      <h5><strong>Total Length</strong></h5>
+      <ul>
+        <li><strong>Payload Size</strong> = Total Length - Header Length</li>
+      </ul>
+    </div>
+
+    <div class="formula">
+      <h5><strong>MTU (Maximum Transmission Unit)</strong></h5>
+      <ul>
+        <li>IP Datagram Size ≤ MTU size</li>
+        <li>If datagram size exceeds MTU size, fragmentation occurs</li>
+      </ul>
+    </div>
+
+    <div class="formula">
+      <h5><strong>Identification Number</strong></h5>
+      <ul>
+        <li>Each segment is assigned a unique identification number</li>
+        <li>All fragments of the same segment share the same ID</li>
+      </ul>
+    </div>
+
+    <div class="formula">
+      <h5><strong>Fragmentation</strong></h5>
+      <ul>
+        <li><strong>No. of Fragments</strong> = SDU size / Payload size</li>
+        <li><strong>No. of Fragments at Intermediate Router</strong> = Old Payload Size / New Payload Size</li>
+        <li><strong>Offset value (first fragment)</strong> = 0</li>
+        <li><strong>Offset value</strong> = Sequence number of first byte / 8</li>
+        <li><strong>MF (More Fragments) bit</strong> = 0 for last fragment</li>
+        <li><strong>DF (Don't Fragment) bit</strong> = Default is 0</li>
+      </ul>
+    </div>
+
+    <div class="formula">
+      <h5><strong>Time To Live (TTL)</strong></h5>
+      <ul>
+        <li>Defines the lifetime of an IP datagram</li>
+        <li>Prevents packets from looping infinitely</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <h5><i class="fas fa-lightbulb icon"></i>Quick Tips:</h5>
+      <ul>
+        <li>IPv4 Header is variable in size (20 to 60 bytes)</li>
+        <li>Offset value is always in multiples of 8 bytes</li>
+        <li>MF = 1 for all fragments except the last one</li>
+        <li>TTL is decremented by each router the packet passes through</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Prev / Next Navigation -->
+  <div class="nav-buttons">
+    <a href="https://gate-6jow.onrender.com/" class="btn btn-danger btn-sm-custom">
+      <i class="fas fa-arrow-left"></i> Prev
+    </a>
+
+    <!-- YouTube Video Embed -->
+    <div class="video-container" style="flex-grow: 1; text-align: center; padding: 0 20px;">
+      <iframe width="320" height="180" src="https://www.youtube.com/embed/4wFq6S0PWeA"
+        title="IPv4 Header & Fragmentation Explained" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+
+    <a href="" class="btn btn-primary btn-sm-custom">
+      Next <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 Network Learning • Designed with ❤️
+  </div>
+
+</body>
+
+</html>
